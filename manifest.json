@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Udemy Dual Subtitles & SRT Exporter",
+  "version": "1.0.0",
+  "description": "Udemy derslerinde çift altyazı gösterir, cümle tekrarı ve otomatik duraklatma sunar, tek veya iki dilli SRT indirir.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.udemy.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.udemy.com/course/*"],
+      "js": ["interceptor.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.udemy.com/course/*"],
+      "js": ["vttParser.js", "srtExporter.js", "study.js", "content.js"],
+      "css": ["styles.css"],
+      "world": "ISOLATED",
+      "run_at": "document_idle"
+    }
+  ]
+}
